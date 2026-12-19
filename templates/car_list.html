@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %} List cars {% endblock  %}
+
+
+{% block content %}
+
+<h1 class="page-title">All_list_car</h1>
+
+<div class="car-grid">
+{% for i in cars  %}
+  <div class="car-card">
+    {% if i.photo %}
+        <img class="car-card__img" src="{{i.photo.url}}" width = "100">
+    {% else %}
+        <p class="car-card__no-photo">Not photo yet</p>
+    {% endif %}
+    <div class="car-card__body">
+    <h2 class="car-card__row">MODEL: {{i.model}} </h2>
+    <h2 class="car-card__row">YEAR: {{i.year}} </h2>
+    <h2 class="car-card__row car-card__row--price">PRICE: {{i.price}} </h2>
+    </div>
+  </div>
+
+{% empty %}
+    <p class="empty">Not any cars</p>
+{% endfor %}
+</div>
+{% endblock  %}

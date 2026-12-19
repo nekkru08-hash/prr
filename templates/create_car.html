@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %} Create car {% endblock  %}
+
+{% block content %}
+<div class="form-card">
+<h1 class="page-title">Create Car</h1>
+
+<form class="form" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <select class="form__input form__select" name="brand" required>
+        <option value="">--Choose Brand</option>
+        {% for i in brands %}
+            <option value="{{i.pk}}">{{i.name}}</option>
+        {% endfor %}
+    </select>
+    <input class="form__input" type="text" name="model" placeholder="model...." required>
+    <input class="form__input" type="number" name="year" placeholder="year...." required>
+    <input class="form__input" type="number" step="0.01" name="price" placeholder="price...." required>
+    <input class="form__file" type="file" name="photo">
+    <button class="btn btn--primary" type="submit">Create</button>
+</form>
+</div>
+
+{% endblock  %}

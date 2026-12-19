@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %} Login {% endblock  %}
+
+{% block content %}
+<div class="auth-card">
+<h1 class="page-title">Login</h1>
+
+{% if error %}
+<p class="alert alert--error">{{error}}</p>
+{% endif %}
+
+<form class="form" method="post">
+{% csrf_token %}
+
+<input class="form__input" type="text" name="username" value="{{username}}" placeholder="username..." required>
+<input class="form__input" type="password" name="password"  placeholder="password...." required>
+<button class="btn btn--primary" type="submit">Login</button>
+</form>
+
+<p class="auth-card__footer">Not account?? <a href="{% url 'register' %}">Register</a></p>
+</div>
+{% endblock  %}
